@@ -1,0 +1,1097 @@
+ut infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'flicker': 'flicker 0.8s infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px)<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Kavyanshi! ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            script: ['Dancing Script', 'cursive'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-o rotate(2deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(244, 114, 182, 0.35)' },
+              '50%': { boxShadow: '0 0 38px rgba(251, 146, 60, 0.6)' },
+            },
+            flicker: {
+              '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.95' },
+              '100%': { transform: 'scale(1.12) rotate(3deg)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom aesthetic glassmorphism & slide transitions */
+    body {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 28%, #fef3c7 65%, #fae8ff 100%);
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(190, 24, 93, 0.09);
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 10px 10px 34px 10px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 18px 36px rgba(219, 39, 119, 0.22);
+      z-index: 20;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1rem 5.5rem 1rem;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom subtle scrollbar inside tall mobile slides */
+    .slide::-webkit-scrollbar {
+      width: 4px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Flip card utility */
+    .perspective {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased h-screen w-screen relative">
+
+  <!-- Ambient Floating Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-16 -left-16 w-72 h-72 rounded-full bg-pink-300/35 blur-3xl animate-float"></div>
+    <div class="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-amber-200/45 blur-3xl animate-float-slow"></div>
+    <div class="absolute -bottom-20 left-1/4 w-96 h-96 rounded-full bg-purple-300/30 blur-3xl animate-float"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Header Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 pt-3 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2 glass-card px-3.5 py-1.5 rounded-full">
+      <span class="text-pink-500 text-sm">✨</span>
+      <span class="font-serif font-semibold text-xs sm:text-sm text-rose-900 tracking-wide">For Kavyanshi • Indore</span>
+    </div>
+
+    <!-- Progress Pill & Audio Toggle -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="music-toggle" onclick="toggleMusic()" title="Toggle Birthday Melody"
+        class="glass-card px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-rose-700 hover:bg-white/90 transition flex items-center gap-1.5 shadow-sm">
+        <span id="music-icon">🎵</span>
+        <span id="music-label" class="hidden sm:inline">Play Melody</span>
+      </button>
+
+      <div class="glass-card px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-rose-900">
+        <span id="slide-counter">1 / 18</span>
+      </div>
+    </div>
+
+    <!-- Top Edge Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1.5 bg-white/40">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 transition-all duration-500 rounded-r-full" style="width: 5.55%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Slides Container -->
+  <main id="slides-wrapper" class="relative w-full h-full z-10">
+
+    <!-- SLIDE 1: Grand Cover -->
+    <section class="slide active" data-slide="1">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-rose-100/90 text-rose-700 text-xs sm:text-sm font-medium mb-4 tracking-wide">
+          🎂 A Special Digital Scrapbook For You
+        </div>
+        <h1 class="font-script text-5xl sm:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 leading-tight mb-3">
+          Happy Birthday, Kavyanshi!
+        </h1>
+        <p class="font-serif italic text-lg sm:text-2xl text-slate-700 mb-6">
+          Miles apart, yet closer to my heart than anyone else.
+        </p>
+        <p class="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed mb-8">
+          Even though we haven't met face-to-face yet and Indore feels far away on a map, you've become my favorite notification, my safe space, and my absolute best friend.
+        </p>
+        <button onclick="openGift()"
+          class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-semibold text-base sm:text-lg shadow-lg hover:scale-105 active:scale-95 transition transform animate-pulse-glow cursor-pointer">
+          Tap to Open Your Gift 🎁
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: The Miles Between Us -->
+    <section class="slide" data-slide="2">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <span class="text-4xl sm:text-5xl block mb-3">📍 ───────── 💌 ───────── 📍</span>
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold mb-2">Chapter 01 • Across Cities</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5">
+          The Miles Between Us
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed mb-6">
+          Most people think best friends need to sit at the same table or walk the same streets every day. And then there's <span class="font-semibold text-rose-600">us</span>.
+        </p>
+        <div class="bg-white/70 rounded-2xl p-5 border border-rose-100 text-left space-y-3">
+          <p class="text-sm sm:text-base text-slate-700">
+            ✨ One screen connects my day straight to <span class="font-semibold text-amber-700">Indore</span>.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700">
+            ✨ Distance never stopped a single inside joke, random rant, or 2 AM life talk.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700">
+            ✨ Proof that real friendship is measured in trust, not kilometers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Never Met, Yet Always There -->
+    <section class="slide" data-slide="3">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-pink-100 to-amber-100 flex items-center justify-center text-3xl mb-4 shadow-inner">
+          🤝
+        </div>
+        <p class="text-xs uppercase tracking-widest text-pink-600 font-semibold mb-2">Chapter 02 • Unseen Yet Unbreakable</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-4">
+          Never Met in Person, Yet Always There
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed mb-5">
+          Isn't it crazy how someone you've never even hugged in real life can know your mood from a single text message?
+        </p>
+        <blockquote class="font-serif italic text-base sm:text-xl text-rose-800 bg-rose-50/80 border-l-4 border-rose-400 p-4 rounded-r-2xl">
+          "We haven't met yet, Kavyanshi, and you're already one of the best things that has ever happened to my life."
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: What Makes Kavyanshi, Kavyanshi -->
+    <section class="slide" data-slide="4">
+      <div class="glass-card max-w-3xl w-full rounded-3xl p-6 sm:p-10 text-center">
+        <p class="text-xs uppercase tracking-widest text-amber-600 font-semibold mb-1">Chapter 03 • Pure Magic</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-6">
+          What Makes Kavyanshi, <span class="italic text-rose-600">Kavyanshi</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+          <div class="bg-white/75 p-4 rounded-2xl border border-pink-100 shadow-sm">
+            <div class="text-2xl mb-1">🌸</div>
+            <h3 class="font-semibold text-slate-800">Effortless Grace</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Whether dressed up in traditional ethnic wear or keeping it completely casual, you carry a warmth that lights up every frame.</p>
+          </div>
+          <div class="bg-white/75 p-4 rounded-2xl border border-amber-100 shadow-sm">
+            <div class="text-2xl mb-1">😂</div>
+            <h3 class="font-semibold text-slate-800">Unmatched Humor</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">From goofy filter selfies to roasting each other endlessly, nobody makes me laugh harder.</p>
+          </div>
+          <div class="bg-white/75 p-4 rounded-2xl border border-purple-100 shadow-sm">
+            <div class="text-2xl mb-1">💛</div>
+            <h3 class="font-semibold text-slate-800">A Heart of Gold</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">You listen without judging, care deeply, and show up whenever it matters most.</p>
+          </div>
+          <div class="bg-white/75 p-4 rounded-2xl border border-rose-100 shadow-sm">
+            <div class="text-2xl mb-1">✨</div>
+            <h3 class="font-semibold text-slate-800">Main Character Energy</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Indore is lucky to have someone with your vibe, kindness, and spark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Photo Showcase 1 (Traditional Elegance) -->
+    <section class="slide" data-slide="5">
+      <div class="glass-card max-w-4xl w-full rounded-3xl p-5 sm:p-8 text-center">
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold mb-1">Memory Lane • Part I</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 mb-2">
+          Desi Elegance & Festive Glow ✨
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-5">
+          Honestly, nobody pulls off traditional outfits and jhumkas better than you.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <!-- Photo 1: Blue Suit -->
+          <div class="polaroid -rotate-2 cursor-pointer" onclick="openLightbox(this.querySelector('img').src, 'Royal Blue & Effortless Grace 💙')">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-50">
+              <img data-photo-idx="1" src="iiiiii.jpeg" alt="Kavyanshi in royal blue traditional outfit"
+                onerror="handleImgError(this, 'Kavyanshi • Royal Blue Look')"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-xl text-slate-700 mt-2">Royal Blue & Effortless Grace 💙</p>
+          </div>
+
+          <!-- Photo 2: Maroon Suit -->
+          <div class="polaroid rotate-2 cursor-pointer" onclick="openLightbox(this.querySelector('img').src, 'Maroon & Marigold Lights ✨')">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-50">
+              <img data-photo-idx="2" src="WhatsApp Image 2026-12-08 at 9.39.56 PMiiii.jpeg" alt="Kavyanshi in maroon traditional outfit with lights"
+                onerror="handleImgError(this, 'Kavyanshi • Festive Maroon')"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-xl text-slate-700 mt-2">Maroon & Marigold Lights ✨</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Photo Showcase 2 (Candid, Collage & Goofy) -->
+    <section class="slide" data-slide="6">
+      <div class="glass-card max-w-4xl w-full rounded-3xl p-5 sm:p-8 text-center">
+        <p class="text-xs uppercase tracking-widest text-pink-600 font-semibold mb-1">Memory Lane • Part II</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 mb-2">
+          Aesthetic Moods & Goofy Bestie Energy 🌸
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-5">
+          From dreamy close-ups to iconic mustache-and-cap chaos — every side of you is my favorite.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Photo 3: Floral Collage -->
+          <div class="polaroid -rotate-1 cursor-pointer" onclick="openLightbox(this.querySelector('img').src, 'Floral Aesthetic & Mehndi 🌸')">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-50">
+              <img data-photo-idx="3" src="WhatsApp Image 2026-12-08 at 9.39.56 PMhiiii.jpeg" alt="Kavyanshi floral collage"
+                onerror="handleImgError(this, 'Kavyanshi • Floral Collage')"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-lg text-slate-700 mt-2">Floral Aesthetic 🌸</p>
+          </div>
+
+          <!-- Photo 4: Dual Portrait -->
+          <div class="polaroid rotate-1 cursor-pointer" onclick="openLightbox(this.querySelector('img').src, 'Midnight Glow ✨')">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-50">
+              <img data-photo-idx="4" src="WhatsApp Image 2026-12-08 at 9.39.57 PMiiiiiii.jpeg" alt="Kavyanshi dual portrait"
+                onerror="handleImgError(this, 'Kavyanshi • Midnight Glow')"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-lg text-slate-700 mt-2">Midnight Glow ✨</p>
+          </div>
+
+          <!-- Photo 5: Goofy Filter -->
+          <div class="polaroid -rotate-2 cursor-pointer" onclick="openLightbox(this.querySelector('img').src, 'Certified Goofball 🥸🧢')">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-50">
+              <img data-photo-idx="5" src="hiiii.jpeg" alt="Kavyanshi funny cap and mustache filter"
+                onerror="handleImgError(this, 'Kavyanshi • Goofy Filter')"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-lg text-slate-700 mt-2">Certified Goofball 🥸</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Complete 6-Photo Wall + Local Photo Loader -->
+    <section class="slide" data-slide="7">
+      <div class="glass-card max-w-5xl w-full rounded-3xl p-4 sm:p-7 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3">
+          <div class="text-center sm:text-left">
+            <p class="text-[11px] uppercase tracking-widest text-rose-500 font-semibold">The Kavyanshi Gallery</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">
+              Six Frames of My Favorite Person 💖
+            </h2>
+          </div>
+          <!-- Local Photo Loader so user can load images directly if viewing standalone -->
+          <label class="cursor-pointer px-3.5 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-medium shadow transition flex items-center gap-1.5">
+            <span>📸 Select/Load Her 6 Photos</span>
+            <input type="file" accept="image/*" multiple class="hidden" onchange="loadUserPhotos(event)" />
+          </label>
+        </div>
+
+        <p class="text-xs text-slate-500 mb-3">
+          Tap any photo to zoom in! (Keep the 6 image files in the same folder as this HTML file, or use the button above to load them.)
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '1 • Midnight Glow')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="4" src="WhatsApp Image 2026-12-08 at 9.39.57 PMiiiiiii.jpeg" alt="Kavyanshi 1"
+                onerror="handleImgError(this, 'Photo 1')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">1. Glow ✨</p>
+          </div>
+
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '2 • Royal Blue')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="1" src="iiiiii.jpeg" alt="Kavyanshi 2"
+                onerror="handleImgError(this, 'Photo 2')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">2. Grace 💙</p>
+          </div>
+
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '3 • Festive Lights')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="2" src="WhatsApp Image 2026-12-08 at 9.39.56 PMiiii.jpeg" alt="Kavyanshi 3"
+                onerror="handleImgError(this, 'Photo 3')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">3. Lights 🪔</p>
+          </div>
+
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '4 • Floral Collage')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="3" src="WhatsApp Image 2026-12-08 at 9.39.56 PMhiiii.jpeg" alt="Kavyanshi 4"
+                onerror="handleImgError(this, 'Photo 4')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">4. Blooms 🌸</p>
+          </div>
+
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '5 • Goofy Vibes')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="5" src="hiiii.jpeg" alt="Kavyanshi 5"
+                onerror="handleImgError(this, 'Photo 5')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">5. Chaos 🥸</p>
+          </div>
+
+          <div class="polaroid cursor-pointer !pb-6" onclick="openLightbox(this.querySelector('img').src, '6 • Candid Smile')">
+            <div class="aspect-[3/4] overflow-hidden rounded-md bg-rose-50">
+              <img data-photo-idx="6" src="WhatsApp Image 2026-12-08 at 9.39.56 PM.jpeg" alt="Kavyanshi 6"
+                onerror="handleImgError(this, 'Photo 6')" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-sm text-slate-700 mt-1.5">6. Candid 💖</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Late Night Chats & Endless Notifications -->
+    <section class="slide" data-slide="8">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-10">
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold text-center mb-1">Chapter 04 • Our Digital World</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 text-center mb-6">
+          How One Ping Changes Everything 💬
+        </h2>
+        <!-- Simulated Chat Bubbles -->
+        <div class="space-y-3 max-w-md mx-auto">
+          <div class="bg-white/90 rounded-2xl rounded-tl-none p-3.5 shadow-sm border border-pink-100 w-4/5">
+            <p class="text-[11px] font-semibold text-rose-500 mb-0.5">Kavyanshi (Indore)</p>
+            <p class="text-xs sm:text-sm text-slate-700">"Oye listen, you won't believe what just happened today..."</p>
+          </div>
+          <div class="bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-2xl rounded-tr-none p-3.5 shadow-sm w-4/5 ml-auto">
+            <p class="text-[11px] font-semibold text-rose-100 mb-0.5">Me</p>
+            <p class="text-xs sm:text-sm">"Tell me everything right now! Also my day instantly got 10x better 😂"</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl rounded-tl-none p-3.5 shadow-sm border border-pink-100 w-4/5">
+            <p class="text-[11px] font-semibold text-rose-500 mb-0.5">Kavyanshi (Indore)</p>
+            <p class="text-xs sm:text-sm text-slate-700">"Always here for you bestie, no matter how far ✨"</p>
+          </div>
+        </div>
+        <p class="text-center text-xs sm:text-sm text-slate-600 mt-6">
+          No matter how exhausting a day gets, talking to you feels like coming home.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Interactive "When We Finally Meet" Bucket List -->
+    <section class="slide" data-slide="9">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-10">
+        <p class="text-xs uppercase tracking-widest text-amber-600 font-semibold text-center mb-1">Chapter 05 • Countdown To Day One</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 text-center mb-2">
+          Our "When We Finally Meet" List ✈️
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 text-center mb-5">
+          Tap each item to lock in our future plans!
+        </p>
+        <div class="space-y-2.5" id="bucket-list">
+          <button onclick="toggleBucket(this)" class="w-full text-left p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-rose-100 flex items-center gap-3 transition cursor-pointer">
+            <span class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-xs font-bold text-white bg-rose-500">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">The longest, most overdue first hug ever 🤗</span>
+          </button>
+          <button onclick="toggleBucket(this)" class="w-full text-left p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-rose-100 flex items-center gap-3 transition cursor-pointer">
+            <span class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">A full food tour at Sarafa Bazaar & Chappan Dukan in Indore 🍲</span>
+          </button>
+          <button onclick="toggleBucket(this)" class="w-full text-left p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-rose-100 flex items-center gap-3 transition cursor-pointer">
+            <span class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Taking 500+ aesthetic & goofy photos together 📸</span>
+          </button>
+          <button onclick="toggleBucket(this)" class="w-full text-left p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-rose-100 flex items-center gap-3 transition cursor-pointer">
+            <span class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-xs font-bold text-transparent">✓</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">Talking for hours over chai/coffee until we lose track of time ☕</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Indore's Finest Export -->
+    <section class="slide" data-slide="10">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <div class="text-5xl mb-4">🏙️👑</div>
+        <p class="text-xs uppercase tracking-widest text-amber-600 font-semibold mb-2">Official Certificate of Awesomeness</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-4">
+          Indore's Absolute Finest ✨
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed mb-6">
+          Indore is famous for being India's cleanest city and for Poha-Jalebi, sure — but let's be honest, its greatest claim to fame is being home to <span class="font-semibold text-rose-600">Kavyanshi</span>.
+        </p>
+        <div class="inline-block px-5 py-2.5 rounded-2xl bg-amber-100/80 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium">
+          ⭐ 5-Star Rating • Best Human in Madhya Pradesh
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Interactive Flip Cards - Reasons You're My Best Friend -->
+    <section class="slide" data-slide="11">
+      <div class="glass-card max-w-3xl w-full rounded-3xl p-6 sm:p-9 text-center">
+        <p class="text-xs uppercase tracking-widest text-pink-600 font-semibold mb-1">Tap Each Card to Reveal</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 mb-5">
+          4 Reasons You're Irreplaceable 💌
+        </h2>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <!-- Card 1 -->
+          <div onclick="this.classList.toggle('flipped')" class="perspective h-36 sm:h-40 cursor-pointer">
+            <div class="flip-inner relative w-full h-full">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 text-white flex flex-col items-center justify-center p-4 shadow-md">
+                <span class="text-2xl mb-1">01</span>
+                <span class="font-semibold text-sm sm:text-base">Zero Judgment</span>
+                <span class="text-[11px] opacity-80 mt-1">(Tap to flip)</span>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white p-4 flex items-center justify-center text-xs sm:text-sm text-slate-700 border border-pink-200 shadow-md">
+                I can be 100% myself with you without ever pretending.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="this.classList.toggle('flipped')" class="perspective h-36 sm:h-40 cursor-pointer">
+            <div class="flip-inner relative w-full h-full">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 text-white flex flex-col items-center justify-center p-4 shadow-md">
+                <span class="text-2xl mb-1">02</span>
+                <span class="font-semibold text-sm sm:text-base">Instant Comfort</span>
+                <span class="text-[11px] opacity-80 mt-1">(Tap to flip)</span>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white p-4 flex items-center justify-center text-xs sm:text-sm text-slate-700 border border-amber-200 shadow-md">
+                Even on my worst days, your voice or text brings instant peace.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="this.classList.toggle('flipped')" class="perspective h-36 sm:h-40 cursor-pointer">
+            <div class="flip-inner relative w-full h-full">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-400 to-indigo-400 text-white flex flex-col items-center justify-center p-4 shadow-md">
+                <span class="text-2xl mb-1">03</span>
+                <span class="font-semibold text-sm sm:text-base">Always Honest</span>
+                <span class="text-[11px] opacity-80 mt-1">(Tap to flip)</span>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white p-4 flex items-center justify-center text-xs sm:text-sm text-slate-700 border border-purple-200 shadow-md">
+                You give the realest advice and always want the best for me.
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div onclick="this.classList.toggle('flipped')" class="perspective h-36 sm:h-40 cursor-pointer">
+            <div class="flip-inner relative w-full h-full">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex flex-col items-center justify-center p-4 shadow-md">
+                <span class="text-2xl mb-1">04</span>
+                <span class="font-semibold text-sm sm:text-base">Soul-Level Bond</span>
+                <span class="text-[11px] opacity-80 mt-1">(Tap to flip)</span>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white p-4 flex items-center justify-center text-xs sm:text-sm text-slate-700 border border-rose-200 shadow-md">
+                Distance didn't stand a chance against how well our vibes match.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: A Little Reminder For You -->
+    <section class="slide" data-slide="12">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <span class="text-4xl block mb-3">🌷</span>
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold mb-2">Note To Self (From Your Bestie)</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5">
+          A Little Reminder For You
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed mb-5">
+          As you step into this new year of your life, never forget how capable, resilient, and genuinely wonderful you are.
+        </p>
+        <p class="text-slate-700 font-medium text-sm sm:text-base bg-white/75 p-5 rounded-2xl border border-rose-100">
+          "Whenever life feels overwhelming or you doubt yourself for even a second, remember there is someone cheering louder for your dreams than anyone else in the world."
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Interactive Virtual Birthday Cake -->
+    <section class="slide" data-slide="13">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <p class="text-xs uppercase tracking-widest text-amber-600 font-semibold mb-1">Make A Wish!</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
+          Blow Out Your Candles 🎂
+        </h2>
+        <p id="cake-instruction" class="text-xs sm:text-sm text-slate-600 mb-6">
+          Close your eyes, make your biggest birthday wish, and tap the cake below!
+        </p>
+
+        <!-- Interactive SVG Cake -->
+        <div onclick="blowCandles()" class="cursor-pointer inline-block group select-none my-2">
+          <svg class="w-56 h-56 sm:w-64 sm:h-64 mx-auto drop-shadow-xl transition transform group-hover:scale-105" viewBox="0 0 240 240">
+            <!-- Plate -->
+            <ellipse cx="120" cy="205" rx="95" ry="16" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2" />
+            <!-- Bottom Tier -->
+            <rect x="45" y="145" width="150" height="55" rx="14" fill="#fb7185" />
+            <path d="M45 162 Q65 176 85 162 T125 162 T165 162 T195 162 L195 145 L45 145 Z" fill="#fff1f2" />
+            <!-- Top Tier -->
+            <rect x="65" y="100" width="110" height="48" rx="12" fill="#f472b6" />
+            <path d="M65 115 Q82 128 98 115 T132 115 T165 115 L175 115 L175 100 L65 100 Z" fill="#ffffff" />
+            <!-- Candles -->
+            <rect x="88" y="68" width="8" height="32" rx="3" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5" />
+            <rect x="116" y="62" width="8" height="38" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+            <rect x="144" y="68" width="8" height="32" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" />
+            <!-- Flames -->
+            <g id="candle-flames">
+              <path class="animate-flicker origin-bottom" d="M92 46 C97 54, 97 63, 92 66 C87 63, 87 54, 92 46 Z" fill="#f59e0b" />
+              <path class="animate-flicker origin-bottom" d="M120 40 C125 48, 125 57, 120 60 C115 57, 115 48, 120 40 Z" fill="#f97316" />
+              <path class="animate-flicker origin-bottom" d="M148 46 C153 54, 153 63, 148 66 C143 63, 143 54, 148 46 Z" fill="#f59e0b" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="wish-granted" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-rose-100 to-amber-100 border border-rose-200 text-rose-900 font-medium text-sm sm:text-base">
+          🎉 Yay!! May every single wish you just made come true this year, Kavyanshi!
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Open When... Envelopes -->
+    <section class="slide" data-slide="14">
+      <div class="glass-card max-w-3xl w-full rounded-3xl p-6 sm:p-9 text-center">
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold mb-1">Pocket Letters For You</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-800 mb-5">
+          "Open When..." Envelopes ✉️
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <button onclick="openEnvelope(0)" class="p-5 rounded-2xl bg-white/85 hover:bg-rose-50 border border-rose-200 shadow-sm transition transform hover:-translate-y-1 cursor-pointer">
+            <div class="text-3xl mb-2">💌</div>
+            <p class="font-semibold text-sm text-slate-800">Open when you miss your bestie</p>
+          </button>
+          <button onclick="openEnvelope(1)" class="p-5 rounded-2xl bg-white/85 hover:bg-amber-50 border border-amber-200 shadow-sm transition transform hover:-translate-y-1 cursor-pointer">
+            <div class="text-3xl mb-2">☀️</div>
+            <p class="font-semibold text-sm text-slate-800">Open when you need a smile</p>
+          </button>
+          <button onclick="openEnvelope(2)" class="p-5 rounded-2xl bg-white/85 hover:bg-purple-50 border border-purple-200 shadow-sm transition transform hover:-translate-y-1 cursor-pointer">
+            <div class="text-3xl mb-2">🌙</div>
+            <p class="font-semibold text-sm text-slate-800">Open on your birthday night</p>
+          </button>
+        </div>
+        <div id="envelope-content" class="min-h-[96px] p-5 rounded-2xl bg-white/90 border border-pink-100 text-slate-700 text-sm sm:text-base flex items-center justify-center italic">
+          Tap any envelope above to read its secret note...
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Friendship Stats -->
+    <section class="slide" data-slide="15">
+      <div class="glass-card max-w-3xl w-full rounded-3xl p-6 sm:p-10 text-center">
+        <p class="text-xs uppercase tracking-widest text-pink-600 font-semibold mb-1">By The Numbers</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-6">
+          Our Friendship Wrapped 📊
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/80 p-4 rounded-2xl border border-rose-100">
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-rose-600">0</div>
+            <p class="text-xs text-slate-600 mt-1">In-person meetings (so far!)</p>
+          </div>
+          <div class="bg-white/80 p-4 rounded-2xl border border-amber-100">
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-amber-600">100%</div>
+            <p class="text-xs text-slate-600 mt-1">Trust & loyalty</p>
+          </div>
+          <div class="bg-white/80 p-4 rounded-2xl border border-purple-100">
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-purple-600">10,000+</div>
+            <p class="text-xs text-slate-600 mt-1">Laughs & reels shared</p>
+          </div>
+          <div class="bg-white/80 p-4 rounded-2xl border border-pink-100">
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-pink-600">∞</div>
+            <p class="text-xs text-slate-600 mt-1">Memories waiting ahead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: Birthday Wishes & Blessings -->
+    <section class="slide" data-slide="16">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <span class="text-4xl block mb-3">🕊️✨</span>
+        <p class="text-xs uppercase tracking-widest text-amber-600 font-semibold mb-2">My Prayers For You</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5">
+          Wishes For Your Year Ahead
+        </h2>
+        <ul class="space-y-3 text-left max-w-md mx-auto text-sm sm:text-base text-slate-700">
+          <li class="flex items-start gap-2.5"><span>🌸</span><span>May your days be filled with genuine peace, good health, and endless reasons to smile.</span></li>
+          <li class="flex items-start gap-2.5"><span>🚀</span><span>May every goal you quietly work toward turn into your proudest achievement.</span></li>
+          <li class="flex items-start gap-2.5"><span>💖</span><span>May you always be surrounded by people who value your heart as much as I do.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: A Promise Across the Distance -->
+    <section class="slide" data-slide="17">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-11 text-center">
+        <span class="text-4xl block mb-3">🤞💫</span>
+        <p class="text-xs uppercase tracking-widest text-rose-500 font-semibold mb-2">Always In Your Corner</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-5">
+          A Promise Across the Distance
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed mb-4">
+          Life will get busy, seasons will change, and cities might still separate us for a little while longer —
+        </p>
+        <p class="text-slate-800 font-medium text-base sm:text-xl font-serif italic">
+          "But no matter where we are, you will always have a best friend who has your back, celebrates your wins, and counts down the days until we finally meet."
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: Grand Finale -->
+    <section class="slide" data-slide="18">
+      <div class="glass-card max-w-2xl w-full rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+        <div class="text-5xl mb-3">🥳🎂💖</div>
+        <h2 class="font-script text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 mb-3">
+          Happy Birthday, Kavyanshi!
+        </h2>
+        <p class="text-slate-700 text-sm sm:text-lg leading-relaxed mb-6">
+          Have the most magical, joyful, unforgettable birthday in Indore today. Eat extra cake, take lots of photos, and keep shining!
+        </p>
+        <p class="font-serif italic text-base sm:text-xl text-rose-800 mb-8">
+          "Until the day we finally meet in person — always your best friend." ✨
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="launchConfetti(140)"
+            class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm shadow-md hover:scale-105 transition cursor-pointer">
+            Celebrate Again 🎉
+          </button>
+          <button onclick="goToSlide(1)"
+            class="px-6 py-3 rounded-full bg-white/85 hover:bg-white text-rose-700 border border-rose-200 font-semibold text-sm shadow-sm transition cursor-pointer">
+            Replay From Start ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-8 pb-4 pt-2 flex items-center justify-between max-w-4xl mx-auto">
+    <button id="prev-btn" onclick="prevSlide()"
+      class="glass-card px-5 py-3 rounded-full text-sm font-semibold text-slate-700 hover:bg-white disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 shadow-md cursor-pointer">
+      <span>←</span>
+      <span>Prev</span>
+    </button>
+
+    <!-- Dot Indicators (Compact on Mobile) -->
+    <div id="dots-container" class="hidden md:flex items-center gap-1.5 glass-card px-3.5 py-2 rounded-full"></div>
+
+    <button id="next-btn" onclick="nextSlide()"
+      class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-sm font-semibold hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5 shadow-md cursor-pointer">
+      <span>Next</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <!-- Lightbox Modal for Zooming Photos -->
+  <div id="lightbox" onclick="closeLightbox()"
+    class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="max-w-lg w-full bg-white p-3 pb-5 rounded-2xl shadow-2xl text-center relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-rose-500 text-white font-bold shadow-lg hover:bg-rose-600 cursor-pointer">✕</button>
+      <img id="lightbox-img" src="" alt="Zoomed photo" class="w-full max-h-[72vh] object-contain rounded-xl bg-slate-100" />
+      <p id="lightbox-caption" class="font-script text-2xl text-slate-800 mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SLIDE NAVIGATION & STATE MANAGEMENT
+    // ==========================================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    const slideCounter = document.getElementById('slide-counter');
+    const progressBar = document.getElementById('progress-bar');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const dotsContainer = document.getElementById('dots-container');
+
+    // Generate desktop dot navigation
+    for (let i = 1; i <= totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = `w-2 h-2 rounded-full transition-all cursor-pointer ${i === 1 ? 'bg-rose-500 w-5' : 'bg-rose-300/70 hover:bg-rose-400'}`;
+      dot.setAttribute('aria-label', `Go to slide ${i}`);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateUI() {
+      slides.forEach((slide, idx) => {
+        if (idx + 1 === currentSlide) {
+          slide.classList.add('active');
+          slide.scrollTop = 0;
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+      progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 1;
+      nextBtn.disabled = currentSlide === totalSlides;
+
+      // Update dots
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        if (idx + 1 === currentSlide) {
+          dot.className = 'h-2 w-5 rounded-full bg-rose-500 transition-all cursor-pointer';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-rose-300/70 hover:bg-rose-400 transition-all cursor-pointer';
+        }
+      });
+
+      // Trigger celebratory confetti on key slides
+      if (currentSlide === 1 || currentSlide === 18) {
+        launchConfetti(80);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateUI();
+      }
+    }
+
+    function openGift() {
+      launchConfetti(120);
+      if (!isMusicPlaying) toggleMusic();
+      nextSlide();
+    }
+
+    // Keyboard arrow support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    // Touch / Swipe support for mobile devices
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // 2. INTERACTIVE FEATURES (CAKE, ENVELOPES, BUCKET LIST)
+    // ==========================================
+    function toggleBucket(btn) {
+      const box = btn.querySelector('.check-box');
+      const isChecked = box.classList.contains('bg-rose-500');
+      if (isChecked) {
+        box.classList.remove('bg-rose-500', 'text-white');
+        box.classList.add('text-transparent');
+      } else {
+        box.classList.add('bg-rose-500', 'text-white');
+        box.classList.remove('text-transparent');
+        launchConfetti(35);
+      }
+    }
+
+    let candlesBlown = false;
+    function blowCandles() {
+      const flames = document.getElementById('candle-flames');
+      const instruction = document.getElementById('cake-instruction');
+      const wishBox = document.getElementById('wish-granted');
+
+      if (!candlesBlown) {
+        flames.style.opacity = '0';
+        flames.style.transition = 'opacity 0.4s ease';
+        instruction.textContent = 'Candles blown out! (Tap again to relight)';
+        wishBox.classList.remove('hidden');
+        launchConfetti(130);
+        candlesBlown = true;
+      } else {
+        flames.style.opacity = '1';
+        instruction.textContent = 'Close your eyes, make your biggest birthday wish, and tap the cake below!';
+        wishBox.classList.add('hidden');
+        candlesBlown = false;
+      }
+    }
+
+    const envelopeMessages = [
+      "Whenever you feel lonely or wish I were right there in Indore, just text me — no matter what time it is, I'm always just one ping away. 💖",
+      "Reminder: Remember your iconic mustache-and-cap selfie? Instant serotonin! You have the brightest energy, so never let anyone dim your sparkle. 😂✨",
+      "Happy Birthday tonight, Kavyanshi! I hope today made you feel deeply loved, appreciated, and celebrated — because you deserve the whole world. 🎂🌙"
+    ];
+
+    function openEnvelope(index) {
+      const box = document.getElementById('envelope-content');
+      box.classList.remove('italic');
+      box.textContent = envelopeMessages[index];
+      launchConfetti(40);
+    }
+
+    // ==========================================
+    // 3. PHOTO HANDLING, FALLBACKS & LIGHTBOX
+    // ==========================================
+    function handleImgError(imgElement, label) {
+      // Graceful aesthetic SVG fallback if local image files aren't in the same folder yet
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="530" viewBox="0 0 400 530">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe4e6"/>
+              <stop offset="100%" stop-color="#fef3c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="530" fill="url(#g)"/>
+          <text x="200" y="235" font-family="Georgia, serif" font-size="22" fill="#be123c" text-anchor="middle">${label}</text>
+          <text x="200" y="270" font-family="sans-serif" font-size="13" fill="#64748b" text-anchor="middle">Place image in same folder</text>
+          <text x="200" y="292" font-family="sans-serif" font-size="13" fill="#64748b" text-anchor="middle">or use 'Select Photos' on Slide 7</text>
+        </svg>`;
+      imgElement.onerror = null;
+      imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function loadUserPhotos(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+
+      files.slice(0, 6).forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const slot = index + 1;
+          document.querySelectorAll(`img[data-photo-idx="${slot}"]`).forEach(img => {
+            img.src = e.target.result;
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      launchConfetti(60);
+    }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 4. CONFETTI PARTICLE ENGINE
+    // ==========================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#f43f5e', '#ec4899', '#f59e0b', '#a855f7', '#fb7185', '#fde047'];
+
+    function launchConfetti(count = 70) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 120,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          particles.splice(idx, 1);
+        }
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    // ==========================================
+    // 5. GENTLE SYNTHESIZED BIRTHDAY MELODY (WEB AUDIO API)
+    // ==========================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyTimer = null;
+
+    // "Happy Birthday" notes in Hz
+    const melodyNotes = [
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.7 }, { f: 261.63, d: 0.7 }, { f: 349.23, d: 0.7 }, { f: 329.63, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.7 }, { f: 261.63, d: 0.7 }, { f: 392.00, d: 0.7 }, { f: 349.23, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 523.25, d: 0.7 }, { f: 440.00, d: 0.7 }, { f: 349.23, d: 0.7 }, { f: 329.63, d: 0.7 }, { f: 293.66, d: 1.1 },
+      { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.35 }, { f: 440.00, d: 0.7 }, { f: 349.23, d: 0.7 }, { f: 392.00, d: 0.7 }, { f: 349.23, d: 1.2 }
+    ];
+
+    function playMelodyLoop() {
+      if (!isMusicPlaying) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      let time = audioCtx.currentTime + 0.05;
+      let totalDuration = 0;
+
+      melodyNotes.forEach((note) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.f, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.exponentialRampToValueAtTime(0.07, time + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + note.d);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + note.d + 0.05);
+
+        time += note.d + 0.08;
+        totalDuration += (note.d + 0.08) * 1000;
+      });
+
+      melodyTimer = setTimeout(playMelodyLoop, totalDuration + 800);
+    }
+
+    function toggleMusic() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      isMusicPlaying = !isMusicPlaying;
+
+      if (isMusicPlaying) {
+        icon.textContent = '🎶';
+        label.textContent = 'Playing';
+        playMelodyLoop();
+      } else {
+        icon.textContent = '🎵';
+        label.textContent = 'Play Melody';
+        clearTimeout(melodyTimer);
+      }
+    }
+
+    // Initial confetti burst on page load
+    window.addEventListener('load', () => {
+      launchConfetti(75);
+    });
+  </script>
+</body>
+</html>
